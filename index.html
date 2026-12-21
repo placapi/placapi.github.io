@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlacApi · Los datos vehiculares de Colombia, en JSON</title>
-<meta name="description" content="Referencia abierta de PlacApi: 36 endpoints REST sobre RUNT, SIMIT, SOAT, FASECOLDA, pico y placa y antecedentes de Colombia. OpenAPI 3.1 y colección Postman para descargar.">
+<title>PlacApi · API de vehículos, personas y empresas en Colombia</title>
+<meta name="description" content="Documentación abierta de PlacApi para integrar RUNT, SOAT, SIMIT, FASECOLDA y verificación de empresas por NIT en Colombia. Descarga OpenAPI 3.1 y Postman.">
 <link rel="canonical" href="https://placapi.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PlacApi · Los datos vehiculares de Colombia, en JSON">
-<meta property="og:description" content="36 endpoints REST sobre RUNT, SIMIT, SOAT, FASECOLDA y pico y placa. OpenAPI 3.1 abierto.">
+<meta property="og:title" content="PlacApi · API de vehículos, personas y empresas en Colombia">
+<meta property="og:description" content="Consulta RUNT y SIMIT por API y verifica empresas por NIT en Colombia con PlacApi. Especificación OpenAPI y colección Postman.">
 <meta property="og:url" content="https://placapi.github.io/">
 <meta name="theme-color" content="#006d37">
 
@@ -97,7 +97,7 @@ img{max-width:100%}
 @media(min-width:60rem){.heroe-rejilla{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}}
 
 .etiqueta{
-  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
   color:var(--verde);margin:0 0 .9rem
 }
 .heroe h1{font-size:clamp(1.9rem,4.6vw,2.85rem);font-weight:900;max-width:15ch;text-wrap:balance}
@@ -116,7 +116,7 @@ img{max-width:100%}
 .boton-borde:hover{border-color:var(--verde);color:var(--verde-alto);transform:translateY(-1px)}
 
 /* la placa */
-.escena{display:grid;gap:1.05rem;justify-items:center}
+.escena{display:grid;min-width:0;grid-template-columns:minmax(0,1fr);gap:1.05rem;justify-items:center}
 .placa{
   width:min(100%,25rem);
   background:linear-gradient(180deg,#f7d24e 0%,var(--placa) 42%,#e0ad1c 100%);
@@ -134,7 +134,7 @@ img{max-width:100%}
 .placa::before{left:.75rem}
 .placa::after{right:.75rem}
 .placa-pais{
-  font-size:.62rem;font-weight:800;letter-spacing:.42em;text-transform:uppercase;
+  font-size:.75rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
   color:rgba(15,26,20,.72);padding-left:.42em
 }
 .placa-texto{
@@ -150,7 +150,7 @@ img{max-width:100%}
 }
 @keyframes parpadeo{50%{opacity:0}}
 .flecha{
-  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);
+  font-size:.875rem;font-weight:700;text-align:center;color:var(--navy);
   display:flex;align-items:center;gap:.55rem
 }
 .flecha::before,.flecha::after{content:"";height:1px;width:2rem;background:var(--linea)}
@@ -164,7 +164,7 @@ img{max-width:100%}
 .consola-cabecera{
   display:flex;align-items:center;gap:.5rem;
   padding:.6rem .9rem;background:var(--tinta-suave);
-  font-size:.72rem;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.6)
+  font-size:.8rem;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.6)
 }
 .punto{width:.55rem;height:.55rem;border-radius:50%;background:var(--ok);flex:none}
 .consola pre{
@@ -190,14 +190,14 @@ img{max-width:100%}
 .tarjeta p{margin:0;font-size:.88rem}
 .tarjeta ul{margin:.35rem 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.35rem}
 .tarjeta li{
-  font-family:"JetBrains Mono",monospace;font-size:.72rem;
+  font-family:"JetBrains Mono",monospace;font-size:.8rem;
   background:var(--mint);color:var(--verde-alto);
-  padding:.22rem .45rem;border-radius:.4rem;border:1px solid rgba(0,109,55,.12)
+  max-width:100%;overflow-wrap:anywhere;padding:.3rem .5rem;border-radius:.4rem;border:1px solid rgba(0,109,55,.12)
 }
 .tarjeta-ancha{grid-column:1/-1;background:var(--mint);border-color:rgba(0,109,55,.16)}
 .tarjeta-ancha li{background:#fff}
 .conteo{
-  margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.72rem;
+  margin-left:auto;font-family:"JetBrains Mono",monospace;font-size:.8rem;
   font-weight:700;color:var(--navy)
 }
 .tarjeta-titulo{display:flex;align-items:baseline;gap:.5rem}
@@ -253,11 +253,11 @@ footer a{color:#fff}
     <div class="envoltura heroe-rejilla">
       <div>
         <p class="etiqueta">Referencia abierta · OpenAPI 3.1</p>
-        <h1>Una placa entra. El <em>historial completo</em> sale en JSON.</h1>
+        <h1>Datos de Colombia <em>por API</em> en JSON</h1>
         <p class="entradilla">
-          Consultar el RUNT en Colombia hoy significa resolver un captcha, y repetirlo en otros
-          cuatro portales para el SOAT, las multas, el impuesto y el avalúo. PlacApi lo resuelve
-          en una llamada REST. Esta es su especificación, abierta y sin registro.
+          PlacApi combina RUNT, SOAT, tecnomecánica, multas del SIMIT, impuestos y avalúo FASECOLDA
+          con la placa y el documento del propietario. También puedes consultar personas por documento
+          y empresas por NIT. La especificación es abierta y el servicio se paga por consulta.
         </p>
         <div class="acciones">
           <a class="boton boton-lleno" href="reference.html">Ver los <!--N-->89<!--/N--> endpoints</a>
@@ -270,9 +270,9 @@ footer a{color:#fff}
           <div class="placa-pais">Colombia</div>
           <div class="placa-texto" id="placa" aria-label="Placa de ejemplo ABC123">ABC123</div>
         </div>
-        <p class="flecha">POST /api/consulta</p>
+        <p class="flecha">POST /api/consulta · placa + documento</p>
         <div class="consola">
-          <div class="consola-cabecera"><span class="punto"></span> 200 OK · 1 crédito</div>
+          <div class="consola-cabecera"><span class="punto"></span> 200 OK · Extracto de data</div>
 <pre><code>{
   <span class="k">"plate"</span>: <span class="s">"ABC123"</span>,
   <span class="k">"informacionGeneral"</span>: {
@@ -283,9 +283,7 @@ footer a{color:#fff}
     <span class="k">"estadoDelVehiculo"</span>: <span class="s">"ACTIVO"</span>,
     <span class="k">"organismoTransito"</span>: <span class="s">"SDM BOGOTA"</span>,
     <span class="k">"tieneGravamenes"</span>: <span class="s">"NO"</span>
-  },
-  <span class="k">"soat"</span>: { <span class="k">"vigente"</span>: <span class="n">true</span>, <span class="k">"diasRestantes"</span>: <span class="n">213</span> },
-  <span class="k">"tecnomecanica"</span>: { <span class="k">"vigente"</span>: <span class="n">true</span> }
+  }
 }</code></pre>
         </div>
       </div>
@@ -420,10 +418,14 @@ console.log(data.informacionGeneral.marca) <span class="c">// MAZDA</span></code
 
       <div class="aviso">
         <strong>Prepago por consulta, sin cuota mensual.</strong>
-        <code>consulta-full</code> cuesta 2 créditos; el resto, 1. Repetir la misma consulta
-        dentro de la ventana de caché no vuelve a cobrar. Una consulta sin resultado
-        (<code>404</code>) trae 10 gratis al mes por cada código de sin-resultado; a partir de
-        ahí cobra como una normal. El límite es de 1.000 consultas por minuto por clave.
+        La <a href="https://placapi.com/api-runt-colombia">ficha del RUNT</a> con placa y documento
+        y las <a href="https://placapi.com/api-simit-colombia">multas del SIMIT</a> cuestan 1 crédito cada una.
+        El <a href="https://placapi.com/docs/consulta-full">informe combinado</a> cuesta 3 créditos.
+        La <a href="https://placapi.com/docs/consulta-placa">ficha con placa sola</a> cuesta 10 créditos.
+        Para <a href="https://placapi.com/api-rues-colombia">verificar empresas por NIT</a>,
+        consulta por separado el RUES, los estados financieros y los contratos del SECOP II.
+        Revisa el costo y las reglas de cobro de cada consulta en la
+        <a href="https://placapi.com/docs">documentación de PlacApi</a>.
         Tarifas vigentes en <a href="https://placapi.com/comprar">placapi.com/comprar</a>.
       </div>
     </div>
@@ -458,7 +460,7 @@ console.log(data.informacionGeneral.marca) <span class="c">// MAZDA</span></code
     <div class="pie-rejilla">
       <div>
         <h2>PlacApi</h2>
-        <p>La API REST de consulta vehicular y de personas de Colombia. PLACAPI S.A.S. · NIT 902.109.253-9 · Cartago, Valle del Cauca.</p>
+        <p>La API REST de vehículos, personas y empresas de Colombia. PLACAPI S.A.S. · NIT 902.109.253-9 · Cartago, Valle del Cauca.</p>
       </div>
       <div>
         <h2>Producto</h2>

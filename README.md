@@ -1,7 +1,7 @@
 # placapi.github.io
 
 Sitio de la **referencia abierta de [PlacApi](https://placapi.com)**: la especificación
-OpenAPI 3.1 de los 36 endpoints, renderizada, más la colección de Postman.
+OpenAPI 3.1 del catálogo público, renderizada, más la colección de Postman.
 
 <https://placapi.github.io>
 
